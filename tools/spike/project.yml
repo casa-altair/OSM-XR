@@ -1,0 +1,18 @@
+name: Spike
+options:
+  bundleIdPrefix: com.omshree
+  deploymentTarget:
+    iOS: "18.0"
+targets:
+  Spike:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.omshree.spike
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
+        INFOPLIST_KEY_NSCameraUsageDescription: Camera test
+        CODE_SIGNING_ALLOWED: NO

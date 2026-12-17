@@ -1,0 +1,77 @@
+# --- Local secrets & signing (never commit) ---
+Config/Signing.xcconfig
+Config/Local.xcconfig
+*.local.xcconfig
+.env
+.env.*
+.envrc
+secrets/
+private/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+AuthKey_*.p8
+*.mobileprovision
+*.provisionprofile
+google-services.json
+GoogleService-Info.plist
+
+# --- Xcode / Swift ---
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+timeline.xctimeline
+playground/
+.swiftpm/
+.build/
+Package.resolved
+
+# Generated Xcode projects (run `xcodegen generate` after clone)
+OmniXR.xcodeproj/
+tools/spike/Spike.xcodeproj/
+
+# Local build output
+build/
+tools/spike/build/
+tools/spike/build-dev/
+tools/spike/*.png
+tools/spike/console.txt
+tools/spike/run.txt
+
+# Device logs & crash dumps (may contain paths / account hints)
+build/logs/
+*.ips
+*.crash
+*.synced
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors / AI (local only)
+.idea/
+.vscode/
+.cursor/
+*.swp
+*~
+
+# Fastlane / CI secrets
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+fastlane/.env*

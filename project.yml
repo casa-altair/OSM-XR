@@ -1,0 +1,66 @@
+name: OmniXR
+options:
+  bundleIdPrefix: com.omshree
+  deploymentTarget:
+    iOS: "18.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  OmniXR:
+    type: application
+    platform: iOS
+    sources:
+      - path: ios/OmniXR
+      - path: shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.omshree.omnixr
+        PRODUCT_NAME: "OSM-XR"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "OSM-XR"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UIRequiredDeviceCapabilities: arkit
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: OSM-XR uses the camera to show your room and track your hands.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Your location is used only to show local weather.
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: OSM-XR finds your Mac on the local network to show its screen.
+    info:
+      path: ios/OmniXR/Info.plist
+      properties:
+        NSBonjourServices:
+          - _omnixr-cast._tcp
+        UIBackgroundModes: [audio]
+        LSApplicationQueriesSchemes: [nflx, youtube, spotify, primevideo, hotstarauth, instagram, twitter]
+  OmniXRCast:
+    type: application
+    platform: macOS
+    sources:
+      - path: mac/OmniXRCast
+      - path: shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.omshree.omnixr.cast
+        PRODUCT_NAME: "OSM-XR Cast"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "OSM-XR Cast"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: OSM-XR Cast streams your screen to your iPhone on the local network.
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+    info:
+      path: mac/OmniXRCast/Info.plist
+      properties:
+        NSBonjourServices:
+          - _omnixr-cast._tcp

@@ -1,0 +1,9 @@
+// Copy to Signing.xcconfig and set your Apple Developer Team ID.
+// Signing.xcconfig is gitignored — never commit it.
+//
+//   cp Config/Signing.xcconfig.example Config/Signing.xcconfig
+//
+// Find your Team ID: Xcode → Settings → Accounts → [Team] → Team ID
+// Or: https://developer.apple.com/account → Membership details
+
+DEVELOPMENT_TEAM = YOUR_TEAM_ID_HERE
