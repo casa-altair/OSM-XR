@@ -81,3 +81,7 @@ No license file is included yet. Add one if you plan to publish or share the rep
 
 - Web AR inspiration: demos under `demos/`  
 - Built for personal / educational spatial computing on existing hardware (phone + optional Mac + cardboard-style headset)
+
+## to dos
+- add a keyboard for the input
+- take voice input using Siri
